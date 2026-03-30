@@ -1,14 +1,30 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
 
+import 'providers/settings_provider.dart';
+import 'services/feedback_manager.dart';
 import 'screens/clock_screen.dart';
 import 'screens/pomodoro_screen.dart';
 import 'screens/stopwatch_screen.dart';
 import 'widgets/nav_rail.dart';
 
+final settingsProvider = SettingsProvider();
+
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  
+  // Keep the app awake
+  WakelockPlus.enable();
+
+  settingsProvider.addListener(() {
+    FeedbackManager.updateSettings(
+      settingsProvider.soundEnabled, 
+      settingsProvider.hapticsEnabled
+    );
+  });
+
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.landscapeRight,
     DeviceOrientation.landscapeLeft,

@@ -41,76 +41,26 @@ class _ClockScreenState extends State<ClockScreen> {
     
     String hh = hour.toString().padLeft(2, '0');
     String mm = _currentTime.minute.toString().padLeft(2, '0');
-    String ss = _currentTime.second.toString().padLeft(2, '0');
 
-    String dayString = _getWeekday(_currentTime.weekday);
-    String dateString = '${_currentTime.month.toString().padLeft(2, '0')} / ${_currentTime.day.toString().padLeft(2, '0')} / ${_currentTime.year}';
+    final size = MediaQuery.of(context).size;
+    final gap = 16.0;
+    final padding = 32.0;
+
+    // Expand perfectly into the available space
+    final double cardWidth = (size.width - (padding * 2) - gap) / 2;
+    final double cardHeight = size.height - (padding * 2);
 
     return Container(
       color: const Color(0xFF000000), // stage surface pitch dark
-      child: Stack(
-        children: [
-          Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    FlipCard(value: hh, width: 140.s(context), height: 160.s(context)),
-                    SizedBox(width: 16.s(context)),
-                    FlipCard(value: mm, width: 140.s(context), height: 160.s(context)),
-                  ],
-                ),
-                SizedBox(height: 32.s(context)),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      amPm,
-                      style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                        fontSize: 14.s(context),
-                      ),
-                    ),
-                    SizedBox(width: 24.s(context)),
-                    Text(
-                      '$dayString  ·  $dateString',
-                      style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                        color: const Color(0xFF888888),
-                        fontSize: 14.s(context),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-          Positioned(
-            left: 32.s(context),
-            bottom: 32.s(context),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.baseline,
-              textBaseline: TextBaseline.alphabetic,
-              children: [
-                Text(
-                  ss,
-                  style: Theme.of(context).textTheme.displayLarge?.copyWith(
-                    fontSize: 40.s(context), 
-                    color: const Color(0xFFC6C6C6)
-                  ),
-                ),
-                SizedBox(width: 8.s(context)),
-                Text(
-                  'SEC',
-                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                    color: const Color(0xFF888888),
-                    fontSize: 14.s(context),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
+      child: Center(
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            FlipCard(value: hh, width: cardWidth, height: cardHeight),
+            SizedBox(width: gap),
+            FlipCard(value: mm, width: cardWidth, height: cardHeight),
+          ],
+        ),
       ),
     );
   }

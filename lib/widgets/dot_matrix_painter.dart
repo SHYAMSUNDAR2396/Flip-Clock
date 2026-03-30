@@ -14,8 +14,9 @@ class DotMatrixPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = dotColor.withOpacity(0.06) // 6% opacity for subtlety
-      ..style = PaintingStyle.fill;
+      ..color = dotColor.withOpacity(0.08) // 8% opacity for glow
+      ..style = PaintingStyle.fill
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1.5);
 
     for (double y = 0; y < size.height; y += spacing) {
       for (double x = 0; x < size.width; x += spacing) {

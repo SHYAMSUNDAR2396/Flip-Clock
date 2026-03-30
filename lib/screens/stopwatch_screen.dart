@@ -57,6 +57,12 @@ class _StopwatchScreenState extends State<StopwatchScreen> {
     Duration lapBase = _laps.isNotEmpty ? _laps.first : Duration.zero;
     Duration currentLap = _stopwatch.isRunning ? elapsed - lapBase : (_laps.isNotEmpty ? _stopwatch.elapsed - lapBase : elapsed);
 
+    final size = MediaQuery.of(context).size;
+    final double mainCardHeight = size.height * 0.42;
+    final double mainCardWidth = mainCardHeight * 0.85;
+    final double smallCardHeight = mainCardHeight * 0.7;
+    final double smallCardWidth = smallCardHeight * 0.85;
+
     return Container(
       color: const Color(0xFF000000), // stage surface pitch dark
       child: Row(
@@ -71,11 +77,11 @@ class _StopwatchScreenState extends State<StopwatchScreen> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      FlipCard(value: mm, width: 120.s(context), height: 140.s(context), textStyle: Theme.of(context).textTheme.displayLarge?.copyWith(fontSize: 84.s(context))),
-                      SizedBox(width: 8.s(context)),
-                      FlipCard(value: ss, width: 120.s(context), height: 140.s(context), textStyle: Theme.of(context).textTheme.displayLarge?.copyWith(fontSize: 84.s(context))),
-                      SizedBox(width: 8.s(context)),
-                      FlipCard(value: cs, width: 80.s(context), height: 100.s(context), textStyle: Theme.of(context).textTheme.displayLarge?.copyWith(fontSize: 56.s(context))),
+                      FlipCard(value: mm, width: mainCardWidth, height: mainCardHeight),
+                      SizedBox(width: mainCardWidth * 0.1),
+                      FlipCard(value: ss, width: mainCardWidth, height: mainCardHeight),
+                      SizedBox(width: mainCardWidth * 0.1),
+                      FlipCard(value: cs, width: smallCardWidth, height: smallCardHeight),
                     ],
                   ),
                   SizedBox(height: 64.s(context)),

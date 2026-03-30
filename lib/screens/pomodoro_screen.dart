@@ -102,6 +102,10 @@ class _PomodoroScreenState extends State<PomodoroScreen> {
     
     double progress = 1.0 - (_remainingSeconds / _getDurationForCurrentSession());
 
+    final size = MediaQuery.of(context).size;
+    final double cardHeight = size.height * 0.45;
+    final double cardWidth = cardHeight * 0.85;
+
     return Container(
       color: const Color(0xFF000000), // stage surface pitch dark
       child: Column(
@@ -125,9 +129,9 @@ class _PomodoroScreenState extends State<PomodoroScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      FlipCard(value: mm, width: 160.s(context), height: 180.s(context)),
-                      SizedBox(width: 16.s(context)),
-                      FlipCard(value: ss, width: 160.s(context), height: 180.s(context)),
+                      FlipCard(value: mm, width: cardWidth, height: cardHeight),
+                      SizedBox(width: cardWidth * 0.1),
+                      FlipCard(value: ss, width: cardWidth, height: cardHeight),
                     ],
                   ),
                   SizedBox(height: 48.s(context)),
